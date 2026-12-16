@@ -4,6 +4,7 @@ import com.techamplifiers.employee.entity.Employee;
 import com.techamplifiers.employee.repository.EmployeeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -24,6 +25,7 @@ public class EmployeeService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Employee not found: " + id));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     public long getTotalSalary() {
         return repository.findAll().stream().mapToLong(Employee::getSalary).sum();
     }
