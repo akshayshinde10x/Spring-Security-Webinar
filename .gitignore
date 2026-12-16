@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+.vscode/
+
+# H2 database file created by the app from step 4 onwards
+/data/
