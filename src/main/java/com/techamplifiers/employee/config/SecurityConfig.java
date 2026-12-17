@@ -28,8 +28,16 @@ public class SecurityConfig {
     // {noop} means plain text password. Fine for a demo only, we fix it in step 4
     @Bean
     public UserDetailsService userDetailsService() {
-        UserDetails user = User.withUsername("user").password("{noop}user123").roles("USER").build();
-        UserDetails admin = User.withUsername("admin").password("{noop}admin123").roles("ADMIN").build();
+        UserDetails user = User
+                .withUsername("user")
+                .password("{noop}user123")
+                .roles("USER")
+                .build();
+        UserDetails admin = User
+                .withUsername("admin")
+                .password("{noop}admin123")
+                .roles("ADMIN")
+                .build();
         return new InMemoryUserDetailsManager(user, admin);
     }
 }
