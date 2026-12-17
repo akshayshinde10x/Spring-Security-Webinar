@@ -14,7 +14,7 @@ The `main` branch is the same as step 5.
 
 ## Run any step
 
-You need Java 17 or newer. Maven is not needed, the wrapper downloads it.
+You need Java 25. Maven is not needed, the wrapper downloads it.
 
 1. Stop the running app.
 2. Switch branch: `git switch step-1-no-security` (or use the branch menu in IntelliJ).
